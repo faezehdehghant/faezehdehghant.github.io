@@ -3,7 +3,7 @@ layout: page
 title: Throughput Prediction for Wireless Networks
 description: An exact model, then D-GCN, a fast graph neural network used to optimize the network (ICCCN 2025, WiOpt 2026)
 img: assets/img/cards/gnn.svg
-importance: 3
+importance: 4
 category: research
 related_publications: true
 ---

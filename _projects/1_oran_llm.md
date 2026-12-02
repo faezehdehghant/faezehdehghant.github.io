@@ -52,7 +52,7 @@ related_publications: true
 <div class="fd-bar fd-ours"><span>Evolution from a starting program</span><div class="fd-track"><div class="fd-fill" style="width:85%"></div><span class="fd-val">51.0%</span></div></div>
 </div>
 
-**Next (proposed).** Many cells that share the same frequencies, using a graph model of inter-cell interference built on the same ideas as my GNN work.
+**Next (ongoing).** [Many cells that share the same frequencies](/projects/2b_multicell/), using a graph model of inter-cell interference built on the same ideas as my GNN work.
 
 This work is part of my project in the 2026 NSF CyberPowder Fellows Program, _AI-Driven Resource Optimization for Open RAN Wireless Infrastructure_.
 

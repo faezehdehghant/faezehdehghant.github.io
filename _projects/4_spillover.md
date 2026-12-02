@@ -3,7 +3,7 @@ layout: page
 title: SpilloverNet
 description: Whom to treat when people influence each other and respond differently — a GNN for spillover effects
 img: assets/img/cards/spillover.svg
-importance: 4
+importance: 5
 category: research
 related_publications: true
 ---
