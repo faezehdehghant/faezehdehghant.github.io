@@ -1,0 +1,141 @@
+<!DOCTYPE html> <html lang="en"> <head> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <title> LLM-Evolved O-RAN Controllers | Faezeh Dehghan Tarzjani </title> <meta name="author" content="Faezeh Dehghan Tarzjani"> <meta name="description" content="An LLM writes readable Python controllers for 5G network slicing, deployed on the live NSF POWDER testbed"> <meta name="keywords" content="Faezeh Dehghan Tarzjani, USC, machine learning, wireless networks, O-RAN, LLM, graph neural networks, vision-language models"> <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;"> <style>
+  :root {
+    --max-content-width: 930px;
+  }
+</style> <link rel="stylesheet" href="/assets/css/tailwind.css?v=50c64c15cbb9fd1ce6056fdb8bcb4b62"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous"> <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap"> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="data:image/svg+xml,&lt;svg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22&gt;&lt;text%20y=%22.9em%22%20font-size=%2290%22&gt;%F0%9F%93%A1&lt;/text&gt;&lt;/svg&gt;"> <link rel="stylesheet" href="/assets/css/main.css?v=3116ba77db9ee1581d05bb3e86fbf7f1"> <link rel="canonical" href="https://faezehdehghant.github.io/projects/1_oran_llm/"> <script src="/assets/js/theme.js?v=5286c3e4c334d0ecb8fc0c40ff4fa7ec"></script> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?v=5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark"> <script>
+    initTheme();
+  </script> </head> <body class="fixed-top-nav "> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/"> <span class="font-weight-bold">Faezeh</span> Dehghan Tarzjani </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/">about </a> </li> <li class="nav-item "> <a class="nav-link" href="/publications/">publications </a> </li> <li class="nav-item active"> <a class="nav-link" href="/projects/">projects <span class="sr-only">(current)</span> </a> </li> <li class="nav-item "> <a class="nav-link" href="/teaching/">teaching </a> </li> <li class="nav-item "> <a class="nav-link" href="/cv/">cv </a> </li> <li class="nav-item"> <button id="search-toggle" type="button" title="Search" aria-label="Open search"> <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span> </button> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <div class="post"> <header class="post-header"> <h1 class="post-title">LLM-Evolved O-RAN Controllers</h1> <p class="post-description">An LLM writes readable Python controllers for 5G network slicing, deployed on the live NSF POWDER testbed</p> </header> <article> <link rel="stylesheet" href="/assets/css/fd.css"> <p><strong>The problem.</strong> A 5G base station shares its radio resources between “slices”, for example a guaranteed slice with a throughput target and a best-effort slice. When the channel changes, the split must change too. Deep reinforcement learning can learn this, but its rules are hidden inside a neural network. <strong>Can we keep the adaptivity and still read the rules?</strong></p> <p><strong>Our approach.</strong> An LLM writes the controller as a short Python program. Evolutionary search keeps improving it, offline. Then the best program runs on the network as it is.</p> <div class="fd-fig"> <h5>How a controller is made</h5> <div class="fd-flow"> <div class="fd-step"> <i class="fa-solid fa-robot"></i><b>1. LLM writes</b><span>a Python controller, or edits a good one</span> </div> <div class="fd-arrow"><i class="fa-solid fa-chevron-right"></i></div> <div class="fd-step"> <i class="fa-solid fa-flask"></i><b>2. Simulator scores</b><span>calibrated to the real POWDER testbed</span> </div> <div class="fd-arrow"><i class="fa-solid fa-chevron-right"></i></div> <div class="fd-step"> <i class="fa-solid fa-dna"></i><b>3. Keep the best</b><span>and mutate again</span> </div> <div class="fd-arrow"><i class="fa-solid fa-chevron-right"></i></div> <div class="fd-step fd-hl"> <i class="fa-solid fa-tower-cell"></i><b>4. Deploy unchanged</b><span>as an xApp on real 5G hardware, with no LLM in the loop</span> </div> </div> <div class="fd-cap">Steps 1–3 happen offline. Only the selected Python program runs on the network.</div> </div> <p><strong>On real hardware.</strong> During a sustained channel fade, the guaranteed slice could not reach its target anymore. The evolved controller noticed this and gave those resources to the best-effort slice.</p> <div class="fd-fig"> <h5>Best-effort throughput during a deep fade, NSF POWDER 5G testbed (Mbps)</h5> <div class="fd-bar"> <span>Best static split</span><div class="fd-track"> <div class="fd-fill" style="width:57%"></div> <span class="fd-val">158.2</span> </div> </div> <div class="fd-bar fd-ours"> <span>LLM-evolved (ours)</span><div class="fd-track"> <div class="fd-fill" style="width:82.5%"></div> <span class="fd-val">228.6 (+44.5%)</span> </div> </div> <div class="fd-bar"> <span>PPO (deep RL)</span><div class="fd-track"> <div class="fd-fill" style="width:85%"></div> <span class="fd-val">235.6</span> </div> </div> <div class="fd-cap">PPO is a little higher, but its policy is a neural network. Ours is a short program that engineers can read and edit.</div> </div> <p><strong>Why readable code matters.</strong> Because the controller is source code, a person can read it, find a mistake and fix it.</p> <div class="fd-big-row"> <div class="fd-big"> <div class="fd-k">One-line fix</div> <span class="fd-from">79.9%</span><span class="fd-to">2.2%</span><p>SLA misses after correcting one line of a controller (one calibration experiment)</p> </div> <div class="fd-big"> <div class="fd-k">Search beats prompting</div> <span class="fd-from">16.3%</span><span class="fd-to">51.0%</span><p>mean normalized gain on held-out traces: prompting alone vs. evolution from a starting program</p> </div> </div> <div class="fd-fig"> <h5>Mean normalized gain on held-out traces (four-slice simulation, same proposal budget)</h5> <div class="fd-bar"> <span>Prompting alone</span><div class="fd-track"> <div class="fd-fill" style="width:27%"></div> <span class="fd-val">16.3%</span> </div> </div> <div class="fd-bar"> <span>Evolution from scratch</span><div class="fd-track"> <div class="fd-fill" style="width:53.5%"></div> <span class="fd-val">32.1%</span> </div> </div> <div class="fd-bar fd-ours"> <span>Evolution from a starting program</span><div class="fd-track"> <div class="fd-fill" style="width:85%"></div> <span class="fd-val">51.0%</span> </div> </div> </div> <p><strong>Next (proposed).</strong> Many cells that share the same frequencies, using a graph model of inter-cell interference built on the same ideas as my GNN work.</p> <p>This work is part of my project in the 2026 NSF CyberPowder Fellows Program, <em>AI-Driven Resource Optimization for Open RAN Wireless Infrastructure</em>.</p> <p><strong>Paper:</strong> <em>Evolving Inspectable O-RAN Slicing xApps with LLMs</em> (submitted to IEEE ICC 2027). Preprint: <a href="https://arxiv.org/abs/2609.27337" rel="external nofollow noopener" target="_blank">arXiv:2609.27337</a></p> </article> <h2>References</h2> <div class="publications"> </div> </div> </div> <footer class="fixed-bottom" role="contentinfo"> <div class="container mt-0"> © Copyright 2026 Faezeh Dehghan Tarzjani. Built with <a href="https://github.com/alshedivat/al-folio" target="_blank" rel="external nofollow noopener">al-folio</a>. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener">GitHub Pages</a>. </div> </footer> <script>
+  window.alFolio = {
+    compatBootstrap: false
+  };
+</script> <script src="/assets/js/nav-toggle.js?v=141bd79a73ebc0f0b6ea58e440ae79fc"></script> <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script> <script defer src="/assets/js/masonry.js?v=e49affc7bd2646f6acdad1dbe02c2359" type="text/javascript"></script> <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script> <script src="/assets/al_math/js/mathjax-setup.js"></script> <script src="/assets/js/tooltips-setup.js?v=fe487e99db6c43751e6e7bdb2d6a0611"></script> <script src="/assets/js/no_defer.js?v=53b1b1a645525975c963ce8bf8bfefcf"></script> <script defer src="/assets/js/common.js?v=87baac90f765f2f3362dcf6aaf312a8a"></script> <script defer src="/assets/js/copy_code.js?v=c8a01c11a92744d44b093fc3bda915df" type="text/javascript"></script> <script defer src="/assets/js/jupyter_new_tab.js?v=896d254890d9b47f0281f63bfccf0dee"></script> <script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script> <script async src="https://badge.dimensions.ai/badge.js"></script> <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script> <script defer src="/assets/al_img_tools/js/zoom.js"></script> <script defer src="/assets/js/progress-bar.js?v=499464c5c63ced6cf7ad62509f1e2610" type="text/javascript"></script> <script src="https://cdn.jsdelivr.net/npm/vanilla-back-to-top@7.2.1/dist/vanilla-back-to-top.min.js" integrity="sha256-uMJJ3EoTyfRBoTbR+lrfu1uRQ87RZG8AR3cVNuQVeFg=" crossorigin="anonymous"></script> <script>
+    addBackToTop();
+  </script> <script type="module" src="/assets/al_search/js/search/ninja-keys.min.js"></script> <ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Type to start searching"></ninja-keys> <script src="/assets/al_search/js/search-setup.js"></script> <script>
+// get the ninja-keys element
+const ninja = document.querySelector('ninja-keys');
+
+// add the home and posts menu items
+ninja.data = [{
+    id: "nav-about",
+    title: "about",
+    section: "Navigation",
+    handler: () => {
+      window.location.href = "/";
+    },
+  },{id: "nav-publications",
+          title: "publications",
+          description: "papers and preprints, newest first",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/publications/";
+          },
+        },{id: "nav-projects",
+          title: "projects",
+          description: "Selected research and industry projects.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/projects/";
+          },
+        },{id: "nav-teaching",
+          title: "teaching",
+          description: "Teaching Assistant, USC Viterbi School of Engineering",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/teaching/";
+          },
+        },{id: "nav-cv",
+          title: "cv",
+          description: "",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/cv/";
+          },
+        },{id: "projects-llm-evolved-o-ran-controllers",
+          title: 'LLM-Evolved O-RAN Controllers',
+          description: "An LLM writes readable Python controllers for 5G network slicing, deployed on the live NSF POWDER testbed",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/1_oran_llm/";
+            },},{id: "projects-throughput-prediction-for-wireless-networks",
+          title: 'Throughput Prediction for Wireless Networks',
+          description: "An exact model, then D-GCN, a fast graph neural network used to optimize the network (ICCCN 2025, WiOpt 2026)",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/2_gnn_throughput/";
+            },},{id: "projects-causal-tracing-of-vlm-safety",
+          title: 'Causal Tracing of VLM Safety',
+          description: "Where do vision–language models decide that an image and a question together are unsafe?",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/3_vlm_safety/";
+            },},{id: "projects-spillovernet",
+          title: 'SpilloverNet',
+          description: "Whom to treat when people influence each other and respond differently — a GNN for spillover effects",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/4_spillover/";
+            },},{id: "projects-city-scale-iot-sensing",
+          title: 'City-Scale IoT Sensing',
+          description: "Air-quality monitoring, mobility analytics and indoor positioning (Mana Rayka, 2018–2021)",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/5_iot/";
+            },},{
+        id: 'social-email',
+        title: 'email',
+        section: 'Socials',
+        handler: () => {
+          window.open("mailto:%64%65%68%67%68%61%6E%74@%75%73%63.%65%64%75", "_blank");
+        },
+      },{
+        id: 'social-linkedin',
+        title: 'LinkedIn',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://www.linkedin.com/in/faezeh-dehghan-tarzjani-64b512aa", "_blank");
+        },
+      },{
+        id: 'social-github',
+        title: 'GitHub',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://github.com/faezehdehghant", "_blank");
+        },
+      },{
+        id: 'social-scholar',
+        title: 'Google Scholar',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://scholar.google.com/citations?user=PoCV1ZIAAAAJ", "_blank");
+        },
+      },{
+        id: 'social-cv',
+        title: 'CV',
+        section: 'Socials',
+        handler: () => {
+          window.open("/assets/pdf/Faezeh_Dehghan_Tarzjani_CV.pdf", "_blank");
+        },
+      },{
+      id: 'light-theme',
+      title: 'Change theme to light',
+      description: 'Change the theme of the site to Light',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("light");
+      },
+    },
+    {
+      id: 'dark-theme',
+      title: 'Change theme to dark',
+      description: 'Change the theme of the site to Dark',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("dark");
+      },
+    },
+    {
+      id: 'system-theme',
+      title: 'Use system default theme',
+      description: 'Change the theme of the site to System Default',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("system");
+      },
+    },];
+
+</script> <script src="/assets/al_search/js/shortcut-key.js"></script> </body> </html>

@@ -1,0 +1,71 @@
+.fd-lead { font-size: 1.35rem; line-height: 1.5; font-weight: 300; margin: 0.25rem 0 1rem; }
+.fd-lead strong { font-weight: 600; color: var(--global-theme-color); }
+.fd-meta { color: var(--global-text-color-light); font-size: 0.95rem; margin-bottom: 1.25rem; }
+.fd-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; padding: 0.9rem 1.1rem; margin: 0 0 1.75rem;
+  border-left: 4px solid var(--global-theme-color); border-radius: 8px; background: var(--global-card-bg-color);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+.fd-cta span { flex: 1 1 260px; }
+.fd-btn { display: inline-block; padding: 0.35rem 0.9rem; border-radius: 999px; font-size: 0.9rem; font-weight: 500;
+  border: 1px solid var(--global-theme-color); color: var(--global-theme-color) !important; text-decoration: none !important; }
+.fd-btn.fd-solid { background: var(--global-theme-color); color: var(--global-bg-color) !important; }
+.fd-btn:hover { opacity: 0.85; }
+.fd-h { font-size: 1.15rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; margin: 2rem 0 1rem;
+  padding-bottom: 0.4rem; border-bottom: 1px solid var(--global-divider-color); }
+.fd-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; }
+.fd-card { padding: 1.1rem 1.2rem; border-radius: 12px; background: var(--global-card-bg-color);
+  border: 1px solid var(--global-divider-color); border-top: 3px solid var(--global-theme-color);
+  transition: transform 0.15s ease, box-shadow 0.15s ease; }
+.fd-card:hover { transform: translateY(-3px); box-shadow: 0 6px 18px rgba(0,0,0,0.10); }
+.fd-card i { font-size: 1.4rem; color: var(--global-theme-color); margin-bottom: 0.5rem; display: block; }
+.fd-card h4 { font-size: 1.02rem; font-weight: 600; margin: 0 0 0.4rem; }
+.fd-card p { font-size: 0.92rem; margin: 0; color: var(--global-text-color); }
+.fd-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.fd-chip { padding: 0.3rem 0.75rem; border-radius: 999px; font-size: 0.86rem; border: 1px solid var(--global-divider-color);
+  background: var(--global-card-bg-color); }
+.fd-chip i { color: var(--global-theme-color); margin-right: 0.35rem; }
+.fd-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+
+/* ---- shared web-native figures ---- */
+.fd-fig { margin: 1.5rem 0; padding: 1.1rem 1.2rem; border-radius: 12px; background: var(--global-card-bg-color);
+  border: 1px solid var(--global-divider-color); }
+.fd-fig > h5 { font-size: 0.95rem; font-weight: 600; margin: 0 0 0.9rem; }
+.fd-cap { font-size: 0.8rem; color: var(--global-text-color-light); margin-top: 0.7rem; }
+.fd-flow { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: stretch; }
+.fd-step { flex: 1 1 140px; padding: 0.8rem 0.9rem; border-radius: 10px; border: 1px solid var(--global-divider-color);
+  background: var(--global-bg-color); }
+.fd-step i { color: var(--global-theme-color); font-size: 1.15rem; display: block; margin-bottom: 0.35rem; }
+.fd-step b { display: block; font-size: 0.92rem; margin-bottom: 0.2rem; }
+.fd-step span { font-size: 0.84rem; color: var(--global-text-color-light); }
+.fd-step.fd-hl { border: 2px solid var(--global-theme-color); }
+.fd-arrow { align-self: center; color: var(--global-text-color-light); }
+@media (max-width: 576px) { .fd-arrow { display: none; } .fd-step { flex-basis: 100%; } }
+.fd-bar { display: grid; grid-template-columns: minmax(105px, 30%) 1fr; align-items: center; gap: 0.6rem; margin: 0.4rem 0; font-size: 0.86rem; }
+.fd-track { display: flex; align-items: center; gap: 0.45rem; }
+.fd-fill { height: 20px; border-radius: 5px; background: var(--global-text-color-light); opacity: 0.45; min-width: 4px; }
+.fd-bar.fd-ours { font-weight: 600; }
+.fd-bar.fd-ours .fd-fill { background: var(--global-theme-color); opacity: 1; }
+.fd-val { font-weight: 600; font-size: 0.84rem; white-space: nowrap; }
+.fd-big-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin: 1.25rem 0; }
+.fd-big { padding: 1rem 1.2rem; border-radius: 12px; border: 1px solid var(--global-divider-color); background: var(--global-card-bg-color); }
+.fd-big .fd-k { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--global-theme-color); font-weight: 600; }
+.fd-big .fd-from { color: var(--global-text-color-light); text-decoration: line-through; margin-right: 0.4rem; }
+.fd-big .fd-to { font-size: 1.7rem; font-weight: 700; color: var(--global-theme-color); }
+.fd-big p { font-size: 0.85rem; margin: 0.3rem 0 0; }
+.fd-svg { width: 100%; height: auto; max-height: 150px; display: block; margin: 0.25rem auto 0.6rem; }
+.fd-svg .t { fill: var(--global-text-color); font: 600 13px sans-serif; }
+.fd-svg .tl { fill: var(--global-text-color-light); font: 12px sans-serif; }
+.fd-svg .acc { fill: var(--global-theme-color); } .fd-svg .accs { stroke: var(--global-theme-color); }
+.fd-svg .mut { fill: var(--global-text-color-light); opacity: 0.55; } .fd-svg .muts { stroke: var(--global-text-color-light); }
+.fd-svg .bg { fill: var(--global-bg-color); }
+.fd-scroll { overflow-x: auto; }
+.fd-matrix { display: grid; grid-template-columns: 120px repeat(3, minmax(150px, 1fr)); gap: 6px; min-width: 600px; font-size: 0.85rem; }
+.fd-matrix > div { padding: 0.55rem 0.7rem; border-radius: 8px; background: var(--global-bg-color); border: 1px solid var(--global-divider-color); }
+.fd-matrix .fd-rh { background: none; border: none; font-weight: 600; }
+.fd-matrix .fd-rh small { display: block; font-weight: 400; color: var(--global-text-color-light); }
+.fd-matrix .fd-ch { background: var(--global-theme-color); color: var(--global-bg-color); font-weight: 600; text-align: center; border: none; }
+.fd-matrix .fd-int { border-color: var(--global-theme-color); font-weight: 500; }
+.fd-pairs { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.fd-pairs td, .fd-pairs th { padding: 0.55rem 0.5rem; border-bottom: 1px solid var(--global-divider-color); vertical-align: middle; }
+.fd-pairs th { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--global-text-color-light); }
+.fd-pairs .fd-emoji { font-size: 1.8rem; text-align: center; width: 3rem; }
+.fd-pairs .fd-safe b { color: #1a9e6f; } .fd-pairs .fd-unsafe b { color: #d63a4a; }

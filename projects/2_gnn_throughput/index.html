@@ -1,0 +1,141 @@
+<!DOCTYPE html> <html lang="en"> <head> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <title> Throughput Prediction for Wireless Networks | Faezeh Dehghan Tarzjani </title> <meta name="author" content="Faezeh Dehghan Tarzjani"> <meta name="description" content="An exact model, then D-GCN, a fast graph neural network used to optimize the network (ICCCN 2025, WiOpt 2026)"> <meta name="keywords" content="Faezeh Dehghan Tarzjani, USC, machine learning, wireless networks, O-RAN, LLM, graph neural networks, vision-language models"> <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;"> <style>
+  :root {
+    --max-content-width: 930px;
+  }
+</style> <link rel="stylesheet" href="/assets/css/tailwind.css?v=50c64c15cbb9fd1ce6056fdb8bcb4b62"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous"> <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap"> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="data:image/svg+xml,&lt;svg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22&gt;&lt;text%20y=%22.9em%22%20font-size=%2290%22&gt;%F0%9F%93%A1&lt;/text&gt;&lt;/svg&gt;"> <link rel="stylesheet" href="/assets/css/main.css?v=3116ba77db9ee1581d05bb3e86fbf7f1"> <link rel="canonical" href="https://faezehdehghant.github.io/projects/2_gnn_throughput/"> <script src="/assets/js/theme.js?v=5286c3e4c334d0ecb8fc0c40ff4fa7ec"></script> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?v=5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark"> <script>
+    initTheme();
+  </script> </head> <body class="fixed-top-nav "> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/"> <span class="font-weight-bold">Faezeh</span> Dehghan Tarzjani </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/">about </a> </li> <li class="nav-item "> <a class="nav-link" href="/publications/">publications </a> </li> <li class="nav-item active"> <a class="nav-link" href="/projects/">projects <span class="sr-only">(current)</span> </a> </li> <li class="nav-item "> <a class="nav-link" href="/teaching/">teaching </a> </li> <li class="nav-item "> <a class="nav-link" href="/cv/">cv </a> </li> <li class="nav-item"> <button id="search-toggle" type="button" title="Search" aria-label="Open search"> <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span> </button> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <div class="post"> <header class="post-header"> <h1 class="post-title">Throughput Prediction for Wireless Networks</h1> <p class="post-description">An exact model, then D-GCN, a fast graph neural network used to optimize the network (ICCCN 2025, WiOpt 2026)</p> </header> <article> <link rel="stylesheet" href="/assets/css/fd.css"> <p><strong>The problem.</strong> In Wi-Fi-like networks (p-CSMA), devices share one channel. If a nearby device is sending, I must wait, or we collide. So how much data each device gets (its throughput) depends on the whole network, and we want to predict it for every device.</p> <div class="fd-fig"> <h5>Why this is hard</h5> <div class="fd-flow"> <div class="fd-step"> <i class="fa-solid fa-hand-pointer"></i><b>My attempt</b><span>how often I try to send</span> </div> <div class="fd-arrow"><i class="fa-solid fa-plus"></i></div> <div class="fd-step"> <i class="fa-solid fa-user-group"></i><b>My neighbors</b><span>how often they <em>really</em> send, which is less than they try, because their own neighbors block them</span> </div> <div class="fd-arrow"><i class="fa-solid fa-plus"></i></div> <div class="fd-step"> <i class="fa-solid fa-diagram-project"></i><b>And so on</b><span>effects travel across the whole network</span> </div> </div> <div class="fd-cap">There is no closed form, and exact computation gets very expensive as the network grows.</div> </div> <h3 id="step-1-an-exact-model-icccn-2025">Step 1: an exact model (ICCCN 2025)</h3> <p>I derived an exact Markov chain of the whole network, for any topology and a different packet length per device.</p> <div class="fd-big-row"> <div class="fd-big"> <div class="fd-k">Exact model</div> <span class="fd-to">0.14%</span><p>from simulation</p> </div> <div class="fd-big"> <div class="fd-k">Earlier approximation</div> <span class="fd-to">48–62%</span><p>underestimate on a star network</p> </div> <div class="fd-big"> <div class="fd-k">The catch</div> <span class="fd-to">&gt;1,000 s</span><p>the exact model did not finish at 10 nodes (T = 3); the state space grows exponentially</p> </div> </div> <h3 id="step-2-a-fast-learned-model-d-gcn-wiopt-2026">Step 2: a fast learned model, D-GCN (WiOpt 2026)</h3> <p>A graph neural network whose design follows the physics of the problem:</p> <div class="fd-grid"> <div class="fd-card"> <svg class="fd-svg" viewbox="0 0 260 130" role="img" aria-label="Decoupled self and neighbor paths"> <circle cx="24" cy="38" r="15" class="bg accs" stroke-width="2"></circle><text x="24" y="43" text-anchor="middle" class="t">pᵢ</text> <rect x="58" y="24" width="96" height="28" rx="6" class="acc"></rect><text x="106" y="43" text-anchor="middle" class="t" style="fill:var(--global-bg-color)">self path</text> <circle cx="16" cy="88" r="7" class="mut"></circle><circle cx="32" cy="100" r="7" class="mut"></circle><circle cx="16" cy="112" r="7" class="mut"></circle> <rect x="58" y="84" width="96" height="28" rx="6" class="mut"></rect><text x="106" y="103" text-anchor="middle" class="t">neighbor path</text> <line x1="40" y1="38" x2="56" y2="38" class="muts" stroke-width="2"></line><line x1="40" y1="98" x2="56" y2="98" class="muts" stroke-width="2"></line> <line x1="154" y1="38" x2="186" y2="62" class="muts" stroke-width="2"></line><line x1="154" y1="98" x2="186" y2="74" class="muts" stroke-width="2"></line> <circle cx="198" cy="68" r="13" class="acc"></circle><text x="198" y="73" text-anchor="middle" class="t" style="fill:var(--global-bg-color)">+</text> <line x1="212" y1="68" x2="228" y2="68" class="muts" stroke-width="2"></line><text x="244" y="73" text-anchor="middle" class="t">Θᵢ</text> </svg> <h4>1. Decoupled paths</h4> <p>My own sending rate and the slow-down from my neighbors play different roles, so they go on separate paths.</p> </div> <div class="fd-card"> <svg class="fd-svg" viewbox="0 0 260 130" role="img" aria-label="Sum not average: one neighbor versus four neighbors"> <line x1="28" y1="65" x2="66" y2="65" class="muts" stroke-width="2"></line> <circle cx="24" cy="65" r="9" class="mut"></circle><circle cx="76" cy="65" r="16" class="acc"></circle><text x="76" y="70" text-anchor="middle" class="t" style="fill:var(--global-bg-color)">A</text> <line x1="150" y1="28" x2="183" y2="56" class="muts" stroke-width="2"></line><line x1="238" y1="28" x2="205" y2="56" class="muts" stroke-width="2"></line> <line x1="150" y1="102" x2="183" y2="74" class="muts" stroke-width="2"></line><line x1="238" y1="102" x2="205" y2="74" class="muts" stroke-width="2"></line> <circle cx="146" cy="24" r="9" class="mut"></circle><circle cx="242" cy="24" r="9" class="mut"></circle><circle cx="146" cy="106" r="9" class="mut"></circle><circle cx="242" cy="106" r="9" class="mut"></circle> <circle cx="194" cy="65" r="16" class="acc"></circle><text x="194" y="70" text-anchor="middle" class="t" style="fill:var(--global-bg-color)">B</text> <text x="50" y="104" text-anchor="middle" class="tl">1 busy neighbor</text><text x="194" y="126" text-anchor="middle" class="tl">4 busy neighbors</text> </svg> <h4>2. Sum, not average</h4> <p>Four busy neighbors hurt more than one. An average would treat A and B the same; a sum does not.</p> </div> <div class="fd-card"> <svg class="fd-svg" viewbox="0 0 260 130" role="img" aria-label="Per-neighbor gate: an active neighbor has a large gate, a silenced neighbor a small one"> <circle cx="28" cy="65" r="14" class="bg accs" stroke-width="2"></circle><text x="28" y="70" text-anchor="middle" class="t">u₁</text> <line x1="43" y1="65" x2="106" y2="65" class="accs" stroke-width="6"></line><polygon points="104,56 120,65 104,74" class="acc"></polygon> <circle cx="136" cy="65" r="16" class="acc"></circle><text x="136" y="70" text-anchor="middle" class="t" style="fill:var(--global-bg-color)">C</text> <line x1="197" y1="65" x2="158" y2="65" class="muts" stroke-width="2" stroke-dasharray="5 4"></line> <circle cx="211" cy="65" r="14" class="bg muts" stroke-width="2"></circle><text x="211" y="70" text-anchor="middle" class="t">u₂</text> <line x1="222" y1="55" x2="244" y2="28" class="muts" stroke-width="2"></line><line x1="225" y1="65" x2="248" y2="65" class="muts" stroke-width="2"></line><line x1="222" y1="75" x2="244" y2="102" class="muts" stroke-width="2"></line> <circle cx="247" cy="24" r="7" class="mut"></circle><circle cx="252" cy="65" r="7" class="mut"></circle><circle cx="247" cy="106" r="7" class="mut"></circle> <text x="76" y="50" text-anchor="middle" class="tl">large gate</text><text x="180" y="50" text-anchor="middle" class="tl">small</text> </svg> <h4>3. A learned gate per neighbor</h4> <p>u₂'s own neighbors keep it quiet, so it blocks C less. The gates show how the model weights each neighbor.</p> </div> </div> <div class="fd-fig"> <h5>Prediction error (NMAE, lower is better)</h5> <div class="fd-bar fd-ours"> <span>D-GCN (ours)</span><div class="fd-track"> <div class="fd-fill" style="width:4.4%"></div> <span class="fd-val">3.3%</span> </div> </div> <div class="fd-bar"> <span>GINE</span><div class="fd-track"> <div class="fd-fill" style="width:6.3%"></div> <span class="fd-val">4.7%</span> </div> </div> <div class="fd-bar"> <span>GIN</span><div class="fd-track"> <div class="fd-fill" style="width:28.5%"></div> <span class="fd-val">21.4%</span> </div> </div> <div class="fd-bar"> <span>Standard GCN</span><div class="fd-track"> <div class="fd-fill" style="width:85%"></div> <span class="fd-val">63.9%</span> </div> </div> </div> <h3 id="step-3-use-it-to-optimize-the-network">Step 3: use it to optimize the network</h3> <p>D-GCN is differentiable, so we can tune how often every device sends by gradient ascent, instead of calling the slow exact model hundreds of times.</p> <div class="fd-big-row"> <div class="fd-big"> <div class="fd-k">Speed</div> <span class="fd-to">~0.7 ms</span><p>per prediction, flat from 5 to 10 nodes; 195,770× faster than the exact model at 9 nodes (T = 3)</p> </div> <div class="fd-big"> <div class="fd-k">Optimization</div> <span class="fd-to">13,621×</span><p>faster than optimizing with the exact model (0.352 s vs. 4,799.2 s, 10 nodes, T = 2)</p> </div> <div class="fd-big"> <div class="fd-k">Quality</div> <span class="fd-to">0.21–0.28%</span><p>below the exact optimizer's result</p> </div> </div> <p><strong>Code:</strong> <a href="https://github.com/ANRGUSC/predictCSMA" rel="external nofollow noopener" target="_blank">ANRGUSC/predictCSMA</a></p> </article> <h2>References</h2> <div class="publications"> </div> </div> </div> <footer class="fixed-bottom" role="contentinfo"> <div class="container mt-0"> © Copyright 2026 Faezeh Dehghan Tarzjani. Built with <a href="https://github.com/alshedivat/al-folio" target="_blank" rel="external nofollow noopener">al-folio</a>. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener">GitHub Pages</a>. </div> </footer> <script>
+  window.alFolio = {
+    compatBootstrap: false
+  };
+</script> <script src="/assets/js/nav-toggle.js?v=141bd79a73ebc0f0b6ea58e440ae79fc"></script> <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script> <script defer src="/assets/js/masonry.js?v=e49affc7bd2646f6acdad1dbe02c2359" type="text/javascript"></script> <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script> <script src="/assets/al_math/js/mathjax-setup.js"></script> <script src="/assets/js/tooltips-setup.js?v=fe487e99db6c43751e6e7bdb2d6a0611"></script> <script src="/assets/js/no_defer.js?v=53b1b1a645525975c963ce8bf8bfefcf"></script> <script defer src="/assets/js/common.js?v=87baac90f765f2f3362dcf6aaf312a8a"></script> <script defer src="/assets/js/copy_code.js?v=c8a01c11a92744d44b093fc3bda915df" type="text/javascript"></script> <script defer src="/assets/js/jupyter_new_tab.js?v=896d254890d9b47f0281f63bfccf0dee"></script> <script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script> <script async src="https://badge.dimensions.ai/badge.js"></script> <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script> <script defer src="/assets/al_img_tools/js/zoom.js"></script> <script defer src="/assets/js/progress-bar.js?v=499464c5c63ced6cf7ad62509f1e2610" type="text/javascript"></script> <script src="https://cdn.jsdelivr.net/npm/vanilla-back-to-top@7.2.1/dist/vanilla-back-to-top.min.js" integrity="sha256-uMJJ3EoTyfRBoTbR+lrfu1uRQ87RZG8AR3cVNuQVeFg=" crossorigin="anonymous"></script> <script>
+    addBackToTop();
+  </script> <script type="module" src="/assets/al_search/js/search/ninja-keys.min.js"></script> <ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Type to start searching"></ninja-keys> <script src="/assets/al_search/js/search-setup.js"></script> <script>
+// get the ninja-keys element
+const ninja = document.querySelector('ninja-keys');
+
+// add the home and posts menu items
+ninja.data = [{
+    id: "nav-about",
+    title: "about",
+    section: "Navigation",
+    handler: () => {
+      window.location.href = "/";
+    },
+  },{id: "nav-publications",
+          title: "publications",
+          description: "papers and preprints, newest first",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/publications/";
+          },
+        },{id: "nav-projects",
+          title: "projects",
+          description: "Selected research and industry projects.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/projects/";
+          },
+        },{id: "nav-teaching",
+          title: "teaching",
+          description: "Teaching Assistant, USC Viterbi School of Engineering",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/teaching/";
+          },
+        },{id: "nav-cv",
+          title: "cv",
+          description: "",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/cv/";
+          },
+        },{id: "projects-llm-evolved-o-ran-controllers",
+          title: 'LLM-Evolved O-RAN Controllers',
+          description: "An LLM writes readable Python controllers for 5G network slicing, deployed on the live NSF POWDER testbed",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/1_oran_llm/";
+            },},{id: "projects-throughput-prediction-for-wireless-networks",
+          title: 'Throughput Prediction for Wireless Networks',
+          description: "An exact model, then D-GCN, a fast graph neural network used to optimize the network (ICCCN 2025, WiOpt 2026)",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/2_gnn_throughput/";
+            },},{id: "projects-causal-tracing-of-vlm-safety",
+          title: 'Causal Tracing of VLM Safety',
+          description: "Where do vision–language models decide that an image and a question together are unsafe?",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/3_vlm_safety/";
+            },},{id: "projects-spillovernet",
+          title: 'SpilloverNet',
+          description: "Whom to treat when people influence each other and respond differently — a GNN for spillover effects",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/4_spillover/";
+            },},{id: "projects-city-scale-iot-sensing",
+          title: 'City-Scale IoT Sensing',
+          description: "Air-quality monitoring, mobility analytics and indoor positioning (Mana Rayka, 2018–2021)",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/5_iot/";
+            },},{
+        id: 'social-email',
+        title: 'email',
+        section: 'Socials',
+        handler: () => {
+          window.open("mailto:%64%65%68%67%68%61%6E%74@%75%73%63.%65%64%75", "_blank");
+        },
+      },{
+        id: 'social-linkedin',
+        title: 'LinkedIn',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://www.linkedin.com/in/faezeh-dehghan-tarzjani-64b512aa", "_blank");
+        },
+      },{
+        id: 'social-github',
+        title: 'GitHub',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://github.com/faezehdehghant", "_blank");
+        },
+      },{
+        id: 'social-scholar',
+        title: 'Google Scholar',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://scholar.google.com/citations?user=PoCV1ZIAAAAJ", "_blank");
+        },
+      },{
+        id: 'social-cv',
+        title: 'CV',
+        section: 'Socials',
+        handler: () => {
+          window.open("/assets/pdf/Faezeh_Dehghan_Tarzjani_CV.pdf", "_blank");
+        },
+      },{
+      id: 'light-theme',
+      title: 'Change theme to light',
+      description: 'Change the theme of the site to Light',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("light");
+      },
+    },
+    {
+      id: 'dark-theme',
+      title: 'Change theme to dark',
+      description: 'Change the theme of the site to Dark',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("dark");
+      },
+    },
+    {
+      id: 'system-theme',
+      title: 'Use system default theme',
+      description: 'Change the theme of the site to System Default',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("system");
+      },
+    },];
+
+</script> <script src="/assets/al_search/js/shortcut-key.js"></script> </body> </html>

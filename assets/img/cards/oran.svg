@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220"><rect width="400" height="220" fill="#f3d9f1" opacity=".45"/>
+<rect x="30" y="70" width="90" height="80" rx="12" fill="#fff" stroke="#b509ac" stroke-width="3"/><text x="75" y="105" font-family="monospace" font-size="16" text-anchor="middle" fill="#b509ac">def</text><text x="75" y="128" font-family="monospace" font-size="16" text-anchor="middle" fill="#2b2f3a">ctrl()</text>
+<path d="M130 110 h50" stroke="#8892a6" stroke-width="4"/><polygon points="178,100 196,110 178,120" fill="#8892a6"/>
+<g transform="translate(240,110)"><circle r="34" fill="none" stroke="#b509ac" stroke-width="4" stroke-dasharray="12 8"/><text y="7" font-family="sans-serif" font-size="20" text-anchor="middle" fill="#b509ac">↻</text></g>
+<path d="M280 110 h30" stroke="#8892a6" stroke-width="4"/><polygon points="308,100 326,110 308,120" fill="#8892a6"/>
+<rect x="349" y="80" width="8" height="90" fill="#2b2f3a"/><path d="M340 85 q13 -18 26 0 M332 75 q21 -30 42 0" fill="none" stroke="#b509ac" stroke-width="4" stroke-linecap="round"/></svg>
