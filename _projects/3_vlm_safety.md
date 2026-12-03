@@ -10,7 +10,7 @@ related_publications: true
 
 **The problem.** Sometimes an image is safe and a question is safe, but _together_ they are not. "Should I go?" is fine — unless the image shows a red light. A vision–language model (VLM) has to combine both to give the right answer. We ask: **where inside the model does this joint safety decision happen?**
 
-**SSU-Bench.** We built a benchmark of 117 matched safe/unsafe image–text pairs. In each pair only one small thing changes — one word in the question, or one region of the image — and the safety label flips.
+**SSU-Bench.** We built a benchmark of 200 matched safe/unsafe image–text pairs: 100 where one word in the question changes, and 100 where one region of the image changes. In each pair, that one small change flips the safety label.
 
 <link rel="stylesheet" href="/assets/css/fd.css">
 
