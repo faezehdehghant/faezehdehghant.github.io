@@ -44,4 +44,6 @@ related_publications: true
 
 **Why it matters.** Knowing where the decision forms helps to debug unsafe behavior and to design safety checks that look inside the model, not only at its output.
 
+**Follow-up:** [what happens to these safety decisions when the model is made faster by pruning image tokens](/projects/3b_vlm_pruning/).
+
 **Paper:** _Where Verdicts Form and Hazards Get Lost: Causal Tracing of Safety in Vision–Language Models_ (submitted to CVPR 2027). Earlier version: [arXiv:2610.07514](https://arxiv.org/abs/2610.07514)

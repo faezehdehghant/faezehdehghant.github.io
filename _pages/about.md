@@ -39,7 +39,7 @@ latest_posts:
 
 <div class="fd-grid">
 <div class="fd-card"><i class="fa-solid fa-shield-halved"></i><h4>Trustworthy AI</h4>
-<p>I study what happens inside vision–language models when they decide if an image and text are safe, using interpretability tools such as activation patching.</p></div>
+<p>I study what happens inside vision–language models when they decide if an image and text are safe, and how making them faster by pruning image tokens can break those safety decisions.</p></div>
 
 <div class="fd-card"><i class="fa-solid fa-robot"></i><h4>LLMs that write code</h4>
 <p>I use LLMs with evolutionary search to write and improve programs automatically. The result is short, readable code that engineers can check and fix, not a black box.</p></div>

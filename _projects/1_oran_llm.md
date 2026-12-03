@@ -3,7 +3,7 @@ layout: page
 title: LLM-Evolved O-RAN Controllers
 description: An LLM writes readable Python controllers for 5G network slicing, deployed on the live NSF POWDER testbed
 img: assets/img/cards/oran.svg
-importance: 2
+importance: 3
 category: research
 related_publications: true
 ---

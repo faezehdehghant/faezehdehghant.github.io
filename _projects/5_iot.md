@@ -3,7 +3,7 @@ layout: page
 title: City-Scale IoT Sensing
 description: Air-quality monitoring, mobility analytics and indoor positioning (Mana Rayka, 2018–2021)
 img: assets/img/cards/iot.svg
-importance: 6
+importance: 7
 category: industry
 ---
 
