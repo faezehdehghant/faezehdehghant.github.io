@@ -3,7 +3,7 @@ layout: page
 title: Multi-Cell O-RAN Slicing (ongoing)
 description: Sharing 5G resources across neighboring cells that interfere with each other, using graph neural networks
 img: assets/img/cards/multicell.svg
-importance: 4
+importance: 5
 category: research
 ---
 
