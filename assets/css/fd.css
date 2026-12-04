@@ -58,12 +58,6 @@
 .fd-svg .mut { fill: var(--global-text-color-light); opacity: 0.55; } .fd-svg .muts { stroke: var(--global-text-color-light); }
 .fd-svg .bg { fill: var(--global-bg-color); }
 .fd-scroll { overflow-x: auto; }
-.fd-matrix { display: grid; grid-template-columns: 120px repeat(3, minmax(150px, 1fr)); gap: 6px; min-width: 600px; font-size: 0.85rem; }
-.fd-matrix > div { padding: 0.55rem 0.7rem; border-radius: 8px; background: var(--global-bg-color); border: 1px solid var(--global-divider-color); }
-.fd-matrix .fd-rh { background: none; border: none; font-weight: 600; }
-.fd-matrix .fd-rh small { display: block; font-weight: 400; color: var(--global-text-color-light); }
-.fd-matrix .fd-ch { background: var(--global-theme-color); color: var(--global-bg-color); font-weight: 600; text-align: center; border: none; }
-.fd-matrix .fd-int { border-color: var(--global-theme-color); font-weight: 500; }
 .fd-pairs { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
 .fd-pairs td, .fd-pairs th { padding: 0.55rem 0.5rem; border-bottom: 1px solid var(--global-divider-color); vertical-align: middle; }
 .fd-pairs th { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--global-text-color-light); }
